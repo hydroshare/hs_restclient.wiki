@@ -4,11 +4,13 @@ Take an example: An external web app A, registered as both an OAuth client `Aoau
 
 # OAuth authorization
 When A is invoked (as a new browser window), it receives some parameter values set by hydroshare, e.g., resource id, name of the hydroshare user who launched this app. A should redirect the web page to the OAuth authorization page with URL pattern like this:
+
 `https://www.hydroshare.org/o/authorize/?response_type=code&client_id=YOUR_CLIENT_ID&state=ENCODED_CALLBACK_APP_URL`
 
 User will see an authorization page and click "Authorize" to proceed. After user confirmation, the web page is redirected back to app A as `CALLBACK_APP_URL&code=abcdefg`. The code is `authorization code` with very short lifetime.
 
 App A uses this code to fetch hydroshare access token which is required to access the REST API:
+
 `curl -X POST --data "grant_type=authorization_code&code=abcdefg&client_id=YOUR_CLIENT_ID&client_secret=YOUR_CLIENT_SECRET&redirect_uri=REAL_WEBAPP_URL" https://www.hydroshare.org/o/token/`
 
 REAL_WEBAPP_URL must be exactly the same string as you register Aoauth. This call will return a json string with several parameters such as access token, renewal token, expire time.
